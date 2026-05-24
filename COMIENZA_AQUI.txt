@@ -1,0 +1,284 @@
+================================================================================
+SIMULACIÓN DE RESTAURANTE - EVENT-DRIVEN ARCHITECTURE
+================================================================================
+
+¡HOLA! 👋
+
+Acabás de descargar una **simulación completa de un restaurante** en Python.
+
+================================================================================
+¿QUÉ ES ESTO?
+================================================================================
+
+Una simulación discreta en **tiempo real** de:
+  - 10 mesas
+  - 1 mozo
+  - 1 cocinero
+  - Grupos de 2-4 personas
+  - 2 menús diferentes
+  - Múltiples colas y máquinas de estado
+
+**Arquitectura**: Event-Driven con heapq (cola de prioridad)
+
+**Output**: 
+  - CSV detallado con timeline de cada grupo
+  - Estadísticas profesionales
+  - Análisis por franjas horarias, tamaño, menú
+
+================================================================================
+¿CÓMO EMPIEZO?
+================================================================================
+
+PASO 1: Lee este archivo completamente
+PASO 2: Abre "restaurante_sim/INSTRUCCIONES_SETUP.txt"
+PASO 3: Sigue los pasos de setup
+PASO 4: Ejecuta: uv run python main.py
+
+¡En 5 minutos tendrás resultados!
+
+================================================================================
+ESTRUCTURA DE CARPETAS
+================================================================================
+
+/outputs/
+├── 00_COMIENZA_AQUI.txt            ← ESTÁS AQUÍ
+├── SUMARIO_PROYECTO.md             ← Resumen del proyecto
+├── INDICE_ARCHIVOS.md              ← Descripción de cada archivo
+│
+└── restaurante_sim/
+    ├── INSTRUCCIONES_SETUP.txt     ← SIGUE ESTO
+    ├── README.md                   ← Documentación técnica
+    ├── QUICK_COMMANDS.md           ← Guía rápida
+    │
+    ├── main.py                     ← Simulación simple
+    ├── analizar.py                 ← Análisis del CSV
+    ├── multiple_corridas.py        ← Múltiples corridas
+    ├── escenarios.py               ← Comparar configuraciones
+    ├── interactivo.py              ← Interfaz interactiva
+    │
+    ├── config.py                   ← Parámetros configurables
+    ├── pyproject.toml              ← Config de uv
+    │
+    └── src/restaurante/            ← Código fuente
+        ├── core/                   ← Eventos, estados, simulación
+        ├── entities/               ← Grupo, Mesa, Mozo, etc.
+        ├── events/                 ← Los 5 eventos
+        └── stats/                  ← Estadísticas + CSV
+
+================================================================================
+ARCHIVOS MÁS IMPORTANTES
+================================================================================
+
+1. restaurante_sim/INSTRUCCIONES_SETUP.txt
+   → Guía paso a paso (EMPIEZA AQUÍ)
+
+2. restaurante_sim/main.py
+   → Simulación rápida: uv run python main.py
+
+3. restaurante_sim/README.md
+   → Documentación técnica completa
+
+4. SUMARIO_PROYECTO.md (aquí en outputs)
+   → Qué se entrega, resultados, conclusiones
+
+5. INDICE_ARCHIVOS.md (aquí en outputs)
+   → Descripción detallada de cada archivo
+
+================================================================================
+REQUISITOS
+================================================================================
+
+✓ Python 3.11 o superior
+✓ uv (package manager)
+  → Si no lo tenés: pip install uv
+
+Eso es TODO. Sin dependencias externas.
+
+================================================================================
+5 MINUTOS RÁPIDOS - QUICKSTART
+================================================================================
+
+1. Abrí terminal en: restaurante_sim/
+
+2. Ejecutá:
+   uv sync
+
+3. Luego:
+   uv run python main.py
+
+4. Resultado:
+   - Se genera: grupos.csv
+   - Se muestra: Resumen de estadísticas
+
+5. Curiosidad:
+   uv run python analizar.py  → Análisis detallado
+
+¡LISTO! Ya funcionó. 🎉
+
+================================================================================
+EJEMPLOS DE RESULTADOS
+================================================================================
+
+De una simulación típica (8 horas, 10 mesas):
+
+  Total grupos: 40
+  Atendidos: 35
+  Rechazados: 5 (12.5%)
+
+  Espera de comida: 38 minutos (promedio)
+  Tiempo total en sistema: 103 minutos (promedio)
+
+¿Y si cambio a 8 mesas?
+  Rechazados: 6 (20.7%)
+  Espera: 28.4 minutos
+
+¿Y si cambio a 15 mesas?
+  Rechazados: 0 (0%)
+  Espera: 46.3 minutos
+
+→ Los scripts automáticamente comparan esto por ti.
+
+================================================================================
+OPCIONES DESPUÉS DEL SETUP
+================================================================================
+
+Opción 1: Simulación simple + CSV
+  uv run python main.py
+
+Opción 2: Análisis del CSV
+  uv run python analizar.py
+
+Opción 3: Múltiples corridas (estadística)
+  uv run python multiple_corridas.py
+
+Opción 4: Comparar escenarios (8 vs 10 vs 12 vs 15 mesas)
+  uv run python escenarios.py
+
+Opción 5: Interfaz interactiva (sin tocar código)
+  uv run python interactivo.py
+
+Cada comando toma < 5 segundos.
+
+================================================================================
+ARQUITECTURA EN 30 SEGUNDOS
+================================================================================
+
+Event-Driven con heapq:
+
+  - Reloj de simulación avanza a cada evento
+  - Eventos ordenados por timestamp en una min-heap
+  - Cada evento ejecuta lógica y genera nuevos eventos
+  - Máquinas de estado para cada entidad
+  - Colas FIFO para esperas
+
+Ejemplo de timeline:
+  t=0:   LlegadaGrupo(4 personas)
+  t=4:   PedidoTomado
+  t=14:  ComidaPreparada
+  t=16:  PedidoEntregado
+  t=74:  ComidaConsumida (después de ~60 min comiendo)
+
+¡Simple, elegante, escalable!
+
+================================================================================
+CUSTOMIZACIÓN
+================================================================================
+
+¿Querés cambiar parámetros?
+
+Opción A: Interfaz interactiva (MÁS FÁCIL)
+  uv run python interactivo.py
+  → Te pregunta cada parámetro
+
+Opción B: Editar config.py
+  TIEMPO_LIMITE_MINUTOS = 240  (4 horas en lugar de 8)
+  CANTIDAD_MESAS = 8
+
+Opción C: Editar src/restaurante/core/estado.py
+  Cambiar constantes directamente
+
+Luego ejecutá como siempre: uv run python main.py
+
+================================================================================
+PREGUNTAS COMUNES
+================================================================================
+
+P: ¿Cuántas mesas necesito para <5% rechazo?
+R: Ejecutá escenarios.py → muestra tabla comparativa
+
+P: ¿En qué franja horaria hay más espera?
+R: Ejecutá analizar.py → sección "Análisis temporal"
+
+P: ¿Los resultados cambian cada vez?
+R: Sí, porque hay números aleatorios. Usa el mismo seed para reproducir.
+
+P: ¿Puedo cambiar tiempos de preparación?
+R: Sí. Config.py o interactivo.py
+
+P: ¿Código libre para modificar?
+R: 100%. Está completamente documentado. ¡Hacé lo que quieras!
+
+================================================================================
+PRÓXIMOS PASOS
+================================================================================
+
+1. Lee: restaurante_sim/INSTRUCCIONES_SETUP.txt
+2. Ejecutá: uv sync
+3. Ejecutá: uv run python main.py
+4. Abrí: grupos.csv en Excel/Calc
+5. Lee: restaurante_sim/README.md para arquitectura
+6. Experimenta con los otros scripts
+
+================================================================================
+ESTRUCTURA DEL CÓDIGO
+================================================================================
+
+Clean, Modular, Pythónico:
+
+  src/restaurante/
+    core/         → Eventos base, estados, simulación
+    entities/     → Grupo, Mesa, Mozo, Cocinero, Pedido
+    events/       → Los 5 eventos principales (uno por archivo)
+    stats/        → Colector de estadísticas + CSV
+
+Cada clase hace UNA cosa bien.
+Sin código repetido.
+Fácil de extender.
+
+================================================================================
+¿Y DESPUÉS?
+================================================================================
+
+Posibilidades:
+
+1. Agregar gráficos (matplotlib)
+2. Simular múltiples mozos
+3. Horarios variables (picos de almuerzo)
+4. Integrar con base de datos
+5. API REST para ejecutar simulaciones
+6. Dashboard web
+
+Pero la base está lista para TODO eso.
+
+================================================================================
+CONTACTO / AYUDA
+================================================================================
+
+Cualquier duda:
+  - Lee los comentarios en el código
+  - Chequea los docstrings (help en Python)
+  - Leer README.md y QUICK_COMMANDS.md
+
+El código está completamente documentado.
+
+================================================================================
+¡YA ESTÁ! 🎉
+================================================================================
+
+Disfrutá la simulación.
+
+Próximo paso: abrí restaurante_sim/INSTRUCCIONES_SETUP.txt
+
+¡Suerte! 🍽️
+
+================================================================================

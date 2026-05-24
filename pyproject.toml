@@ -1,0 +1,6 @@
+[project]
+name = "restaurante-sim"
+version = "0.1.0"
+description = "Simulación discreta de restaurante con event-driven architecture"
+requires-python = ">=3.11"
+dependencies = []
